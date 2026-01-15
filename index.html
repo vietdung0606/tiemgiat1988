@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Hóa đơn Tiệm giặt 1988</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+    />
+    <style>
+      :root {
+        --primary: #00a0ff;
+        --text-main: #222;
+        --border-light: #e0e0e0;
+        --bg-page: #f5f7fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: var(--bg-page);
+        color: var(--text-main);
+      }
+
+      .page {
+        min-height: 100vh;
+        padding: 24px 16px 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .page-inner {
+        width: 100%;
+        max-width: 1200px;
+      }
+
+      .page-header {
+        margin-bottom: 24px;
+        text-align: center;
+      }
+
+      .page-header h1 {
+        margin: 0 0 4px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .page-header p {
+        margin: 0;
+        font-size: 13px;
+        color: #555;
+      }
+
+      .layout {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+      }
+
+      .panel {
+        background: #fff;
+        border-radius: 12px;
+        padding: 18px 18px 20px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      }
+
+      .panel.form-panel {
+        flex: 0 0 360px;
+      }
+
+      .panel.invoice-panel {
+        flex: 1 1 auto;
+      }
+
+      h2.panel-title {
+        margin: 0 0 16px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .form-section-title {
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #666;
+        margin: 18px 0 8px;
+      }
+
+      .form-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 10px;
+      }
+
+      label {
+        font-size: 13px;
+        color: #444;
+      }
+
+      input[type="text"],
+      input[type="number"] {
+        border-radius: 8px;
+        border: 1px solid #d3d7e6;
+        padding: 7px 9px;
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+
+      input[type="text"]:focus,
+      input[type="number"]:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 1px rgba(0, 160, 255, 0.2);
+      }
+
+      input[type="number"] {
+        -moz-appearance: textfield;
+      }
+
+      input[type="number"]::-webkit-outer-spin-button,
+      input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      .items-grid-header,
+      .items-grid-row {
+        display: grid;
+        grid-template-columns: 2.2fr 0.8fr 1.1fr;
+        gap: 6px;
+      }
+
+      .items-grid-header {
+        margin-bottom: 4px;
+        font-size: 12px;
+        color: #666;
+      }
+
+      .items-grid-row {
+        margin-bottom: 4px;
+      }
+
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        font-size: 13px;
+      }
+
+      .checkbox-row input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+      }
+
+      .actions {
+        margin-top: 16px;
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: background 0.15s, box-shadow 0.15s, transform 0.05s;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 10px 20px rgba(0, 160, 255, 0.35);
+      }
+
+      .btn-secondary {
+        background: #eef2ff;
+        color: #334155;
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+        box-shadow: none;
+      }
+
+      .helper-text {
+        margin-top: 6px;
+        font-size: 12px;
+        color: #777;
+      }
+
+      .language-switch {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        font-size: 12px;
+        margin-bottom: 8px;
+        color: #555;
+      }
+
+      .language-switch select {
+        border-radius: 999px;
+        border: 1px solid #d3d7e6;
+        padding: 4px 10px;
+        font-size: 12px;
+      }
+
+      /* Invoice styles */
+      .invoice-wrapper {
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid #dde3f0;
+        padding: 26px 26px 30px;
+      }
+
+      .invoice-header {
+        margin-bottom: 18px;
+        text-align: center;
+      }
+
+      .invoice-title {
+        text-transform: uppercase;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        margin: 18px 0 14px;
+      }
+
+      .info-block p {
+        margin: 0 0 2px;
+      }
+
+      .divider {
+        border-bottom: 1px solid #d5d9e5;
+        margin: 10px 0;
+      }
+
+      table.invoice-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-top: 8px;
+      }
+
+      table.invoice-table th,
+      table.invoice-table td {
+        border-bottom: 1px solid #e1e5f0;
+        padding: 6px 4px;
+        text-align: left;
+      }
+
+      table.invoice-table th {
+        font-weight: 600;
+        background: #f8fafc;
+      }
+
+      table.invoice-table th:nth-child(2),
+      table.invoice-table td:nth-child(2) {
+        text-align: center;
+        width: 80px;
+      }
+
+      table.invoice-table th:nth-child(3),
+      table.invoice-table td:nth-child(3),
+      table.invoice-table th:nth-child(4),
+      table.invoice-table td:nth-child(4) {
+        text-align: right;
+        width: 110px;
+      }
+
+      .item-row-empty {
+        display: none;
+      }
+
+      .totals-block {
+        margin-top: 18px;
+        font-size: 14px;
+      }
+
+      .totals-line {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 4px;
+      }
+
+      .totals-label {
+        font-weight: 500;
+      }
+
+      .totals-value {
+        font-weight: 500;
+      }
+
+      .totals-grand {
+        margin-top: 4px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .totals-grand .totals-label {
+        text-transform: uppercase;
+      }
+
+      .note {
+        margin-top: 30px;
+        text-align: center;
+        font-size: 13px;
+        color: #555;
+      }
+
+      .thanks {
+        margin-top: 56px;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      .footer-date {
+        margin-top: 40px;
+        text-align: right;
+        font-size: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .layout {
+          flex-direction: column;
+        }
+
+        .panel.form-panel {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="page-inner">
+        <header class="page-header">
+          <h1 id="appTitle">Công cụ tạo hóa đơn Tiệm giặt 1988</h1>
+          <p id="appSubtitle">
+            Nhập thông tin ở bên trái, xem trước & xuất PDF hóa đơn ở bên phải.
+          </p>
+        </header>
+
+        <div class="layout">
+          <!-- Form panel -->
+          <section class="panel form-panel">
+            <div class="language-switch">
+              <label for="langSelect">Ngôn ngữ / Language:</label>
+              <select id="langSelect">
+                <option value="vi">Tiếng Việt</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <h2 class="panel-title" id="panelTitle">Thông tin hóa đơn</h2>
+
+            <div class="form-section">
+              <div class="form-section-title" id="sectionCustomerTitle">
+                Khách hàng
+              </div>
+              <div class="form-row">
+                <label for="customerName" id="labelCustomerName"
+                  >Tên khách hàng</label
+                >
+                <input
+                  id="customerName"
+                  type="text"
+                  placeholder="Ví dụ: Phan Dương"
+                />
+              </div>
+              <div class="form-row">
+                <label for="customerAddress" id="labelCustomerAddress"
+                  >Địa chỉ khách hàng</label
+                >
+                <input
+                  id="customerAddress"
+                  type="text"
+                  placeholder="Ví dụ: 76 Nam Kỳ Khởi Nghĩa"
+                />
+              </div>
+              <div class="form-row">
+                <label for="invoiceDate" id="labelInvoiceDate"
+                  >Ngày (định dạng DD/MM/YY)</label
+                >
+                <input id="invoiceDate" type="text" placeholder="DD/MM/YY" />
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title" id="sectionItemsTitle">
+                Sản phẩm / dịch vụ
+              </div>
+              <div class="items-grid-header">
+                <span id="headerItemName">Tên sản phẩm</span>
+                <span id="headerItemQty">Số lượng</span>
+                <span id="headerItemPrice">Đơn giá (VND)</span>
+              </div>
+
+              <div id="items-input">
+                <!-- 5 rows -->
+                <div class="items-grid-row" data-index="0">
+                  <input
+                    type="text"
+                    class="item-name"
+                    placeholder="Giặt khăn"
+                  />
+                  <input
+                    type="number"
+                    class="item-qty"
+                    min="0"
+                    step="1"
+                    placeholder="7"
+                  />
+                  <input
+                    type="number"
+                    class="item-price"
+                    min="0"
+                    step="1000"
+                    placeholder="30000"
+                  />
+                </div>
+                <div class="items-grid-row" data-index="1">
+                  <input type="text" class="item-name" />
+                  <input
+                    type="number"
+                    class="item-qty"
+                    min="0"
+                    step="1"
+                  />
+                  <input
+                    type="number"
+                    class="item-price"
+                    min="0"
+                    step="1000"
+                  />
+                </div>
+                <div class="items-grid-row" data-index="2">
+                  <input type="text" class="item-name" />
+                  <input
+                    type="number"
+                    class="item-qty"
+                    min="0"
+                    step="1"
+                  />
+                  <input
+                    type="number"
+                    class="item-price"
+                    min="0"
+                    step="1000"
+                  />
+                </div>
+                <div class="items-grid-row" data-index="3">
+                  <input type="text" class="item-name" />
+                  <input
+                    type="number"
+                    class="item-qty"
+                    min="0"
+                    step="1"
+                  />
+                  <input
+                    type="number"
+                    class="item-price"
+                    min="0"
+                    step="1000"
+                  />
+                </div>
+                <div class="items-grid-row" data-index="4">
+                  <input type="text" class="item-name" />
+                  <input
+                    type="number"
+                    class="item-qty"
+                    min="0"
+                    step="1"
+                  />
+                  <input
+                    type="number"
+                    class="item-price"
+                    min="0"
+                    step="1000"
+                  />
+                </div>
+              </div>
+
+              <div class="checkbox-row">
+                <input type="checkbox" id="vatToggle" />
+                <label for="vatToggle" id="labelVatToggle">Áp dụng VAT 8%</label>
+              </div>
+              <p class="helper-text" id="helperVat">
+                Nếu không chọn VAT, hóa đơn chỉ hiển thị tổng tiền hàng.
+              </p>
+            </div>
+
+            <div class="actions">
+              <button id="resetBtn" type="button" class="btn btn-secondary">
+                Xóa dữ liệu
+              </button>
+              <button id="pdfBtn" type="button" class="btn btn-primary">
+                Xuất PDF hóa đơn
+              </button>
+            </div>
+          </section>
+
+          <!-- Invoice preview panel -->
+          <section class="panel invoice-panel">
+            <div id="invoice" class="invoice-wrapper">
+              <div class="invoice-header">
+                <div class="invoice-title" id="invoiceTitle">
+                  HÓA ĐƠN BÁN HÀNG TIỆM GIẶT 1988
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-block">
+                  <p id="shopLine1">Tiệm giặt 1988 chi nhánh 1</p>
+                  <p id="shopLine2">SDT: 0988.188.276</p>
+                </div>
+                <div class="info-block">
+                  <p>
+                    <span id="labelCustomerOnInvoice">Khách hàng</span>:
+                    <span id="previewCustomerName"></span>
+                  </p>
+                  <p>
+                    <span id="labelAddressOnInvoice">Địa chỉ</span>:
+                    <span id="previewCustomerAddress"></span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <table class="invoice-table">
+                <thead>
+                  <tr>
+                    <th id="thItemName">Tên sản phẩm</th>
+                    <th id="thQty">Số lượng</th>
+                    <th id="thPrice">Đơn giá</th>
+                    <th id="thTotal">Thành tiền (VND)</th>
+                  </tr>
+                </thead>
+                <tbody id="invoiceItemsBody">
+                  <tr data-index="0" class="item-row item-row-empty">
+                    <td class="col-name"></td>
+                    <td class="col-qty"></td>
+                    <td class="col-price"></td>
+                    <td class="col-total"></td>
+                  </tr>
+                  <tr data-index="1" class="item-row item-row-empty">
+                    <td class="col-name"></td>
+                    <td class="col-qty"></td>
+                    <td class="col-price"></td>
+                    <td class="col-total"></td>
+                  </tr>
+                  <tr data-index="2" class="item-row item-row-empty">
+                    <td class="col-name"></td>
+                    <td class="col-qty"></td>
+                    <td class="col-price"></td>
+                    <td class="col-total"></td>
+                  </tr>
+                  <tr data-index="3" class="item-row item-row-empty">
+                    <td class="col-name"></td>
+                    <td class="col-qty"></td>
+                    <td class="col-price"></td>
+                    <td class="col-total"></td>
+                  </tr>
+                  <tr data-index="4" class="item-row item-row-empty">
+                    <td class="col-name"></td>
+                    <td class="col-qty"></td>
+                    <td class="col-price"></td>
+                    <td class="col-total"></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="divider"></div>
+
+              <div class="totals-block">
+                <div class="totals-line">
+                  <span class="totals-label" id="labelSubtotal"
+                    >Tổng trước VAT</span
+                  >
+                  <span id="previewSubtotal" class="totals-value"></span>
+                </div>
+                <div class="totals-line">
+                  <span class="totals-label" id="labelVat">VAT 8%</span>
+                  <span id="previewVat" class="totals-value"></span>
+                </div>
+                <div class="totals-line totals-grand">
+                  <span class="totals-label" id="labelGrandTotal"
+                    >Tổng thanh toán</span
+                  >
+                  <span id="previewGrandTotal" class="totals-value"></span>
+                </div>
+              </div>
+
+              <div class="thanks" id="thanksText">
+                Cảm ơn bạn đã sử dụng dịch vụ của tiệm giặt.
+              </div>
+
+              <div class="footer-date">
+                <span id="previewDate">HCMC City - __/__/____</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+      function formatCurrency(value) {
+        if (!Number.isFinite(value)) return "";
+        if (value === 0) return "0";
+        return value.toLocaleString("vi-VN");
+      }
+
+      function parseNumber(raw) {
+        if (!raw) return 0;
+        const n = Number(raw);
+        return Number.isFinite(n) && n > 0 ? n : 0;
+      }
+
+      function formatDateFromDigits(raw) {
+        if (!raw) return "";
+        const digits = raw.replace(/\D/g, "");
+        if (digits.length === 6) {
+          const dd = digits.slice(0, 2);
+          const mm = digits.slice(2, 4);
+          const yy = digits.slice(4, 6);
+          const year = 2000 + Number(yy);
+          return dd + "/" + mm + "/" + String(year);
+        }
+        return raw;
+      }
+
+      const translations = {
+        vi: {
+          appTitle: "Công cụ tạo hóa đơn Tiệm giặt 1988",
+          appSubtitle:
+            "Nhập thông tin ở bên trái, xem trước & xuất PDF hóa đơn ở bên phải.",
+          panelTitle: "Thông tin hóa đơn",
+          sectionCustomerTitle: "Khách hàng",
+          labelCustomerName: "Tên khách hàng",
+          labelCustomerAddress: "Địa chỉ khách hàng",
+          labelInvoiceDate: "Ngày (định dạng DD/MM/YY)",
+          sectionItemsTitle: "Sản phẩm / dịch vụ",
+          headerItemName: "Tên sản phẩm",
+          headerItemQty: "Số lượng",
+          headerItemPrice: "Đơn giá (VND)",
+          labelVatToggle: "Áp dụng VAT 8%",
+          helperVat: "Nếu không chọn VAT, hóa đơn chỉ hiển thị tổng tiền hàng.",
+          resetBtn: "Xóa dữ liệu",
+          pdfBtn: "Xuất PDF hóa đơn",
+          invoiceTitle: "HÓA ĐƠN BÁN HÀNG TIỆM GIẶT 1988",
+          shopLine1: "Tiệm giặt 1988 chi nhánh 1",
+          shopLine2: "SDT: 0988.188.276",
+          labelCustomerOnInvoice: "Khách hàng",
+          labelAddressOnInvoice: "Địa chỉ",
+          thItemName: "Tên sản phẩm",
+          thQty: "Số lượng",
+          thPrice: "Đơn giá",
+          thTotal: "Thành tiền (VND)",
+          labelSubtotal: "Tổng trước VAT",
+          labelVat: "VAT 8%",
+          labelGrandTotal: "Tổng thanh toán",
+          thanksText: "Cảm ơn bạn đã sử dụng dịch vụ của tiệm giặt.",
+        },
+        en: {
+          appTitle: "Laundry 1988 Invoice Generator",
+          appSubtitle:
+            "Enter details on the left, preview & export the PDF invoice on the right.",
+          panelTitle: "Invoice information",
+          sectionCustomerTitle: "Customer",
+          labelCustomerName: "Customer name",
+          labelCustomerAddress: "Customer address",
+          labelInvoiceDate: "Date (format DD/MM/YY)",
+          sectionItemsTitle: "Services / items",
+          headerItemName: "Item name",
+          headerItemQty: "Qty",
+          headerItemPrice: "Unit price (VND)",
+          labelVatToggle: "Apply 8% VAT",
+          helperVat: "If unchecked, the invoice only shows the goods subtotal.",
+          resetBtn: "Clear form",
+          pdfBtn: "Export invoice PDF",
+          invoiceTitle: "SALES RECEIPT LAUNDRY 1988",
+          shopLine1: "Laundry 1988 - Branch 1",
+          shopLine2: "Phone: 0988.188.276",
+          labelCustomerOnInvoice: "Customer",
+          labelAddressOnInvoice: "Address",
+          thItemName: "Item name",
+          thQty: "Qty",
+          thPrice: "Unit price",
+          thTotal: "Amount (VND)",
+          labelSubtotal: "Subtotal before VAT",
+          labelVat: "VAT 8%",
+          labelGrandTotal: "Total amount",
+          thanksText: "Thank you for using our laundry service.",
+        },
+      };
+
+      function applyLanguage(lang) {
+        const t = translations[lang] || translations.vi;
+        const byId = (id) => document.getElementById(id);
+
+        const mapping = {
+          appTitle: "appTitle",
+          appSubtitle: "appSubtitle",
+          panelTitle: "panelTitle",
+          sectionCustomerTitle: "sectionCustomerTitle",
+          labelCustomerName: "labelCustomerName",
+          labelCustomerAddress: "labelCustomerAddress",
+          labelInvoiceDate: "labelInvoiceDate",
+          sectionItemsTitle: "sectionItemsTitle",
+          headerItemName: "headerItemName",
+          headerItemQty: "headerItemQty",
+          headerItemPrice: "headerItemPrice",
+          labelVatToggle: "labelVatToggle",
+          helperVat: "helperVat",
+          invoiceTitle: "invoiceTitle",
+          shopLine1: "shopLine1",
+          shopLine2: "shopLine2",
+          labelCustomerOnInvoice: "labelCustomerOnInvoice",
+          labelAddressOnInvoice: "labelAddressOnInvoice",
+          thItemName: "thItemName",
+          thQty: "thQty",
+          thPrice: "thPrice",
+          thTotal: "thTotal",
+          labelSubtotal: "labelSubtotal",
+          labelVat: "labelVat",
+          labelGrandTotal: "labelGrandTotal",
+          thanksText: "thanksText",
+        };
+
+        Object.entries(mapping).forEach(([key, id]) => {
+          const el = byId(id);
+          if (el && t[key]) el.textContent = t[key];
+        });
+
+        const resetBtn = byId("resetBtn");
+        const pdfBtn = byId("pdfBtn");
+        if (resetBtn && t.resetBtn) resetBtn.textContent = t.resetBtn;
+        if (pdfBtn && t.pdfBtn) pdfBtn.textContent = t.pdfBtn;
+      }
+
+      function updateInvoice() {
+        const nameInput = document.getElementById("customerName");
+        const addressInput = document.getElementById("customerAddress");
+        const dateInput = document.getElementById("invoiceDate");
+        const vatToggle = document.getElementById("vatToggle");
+
+        const previewName = document.getElementById("previewCustomerName");
+        const previewAddress = document.getElementById(
+          "previewCustomerAddress"
+        );
+        const previewDate = document.getElementById("previewDate");
+
+        previewName.textContent = nameInput.value || "____________________";
+        previewAddress.textContent =
+          addressInput.value || "____________________";
+        const formattedDate = formatDateFromDigits(dateInput.value.trim());
+        const dateText = formattedDate || "__/__/____";
+        previewDate.textContent = "HCMC City - " + dateText;
+
+        const itemRows = document.querySelectorAll("#items-input .items-grid-row");
+        const invoiceRows = document.querySelectorAll(
+          "#invoiceItemsBody .item-row"
+        );
+
+        let subtotal = 0;
+
+        itemRows.forEach((row, index) => {
+          const name = row.querySelector(".item-name").value.trim();
+          const qty = parseNumber(row.querySelector(".item-qty").value);
+          const price = parseNumber(row.querySelector(".item-price").value);
+          const lineTotal = qty * price;
+
+          const invoiceRow = invoiceRows[index];
+          if (!invoiceRow) return;
+
+          if (!name && !qty && !price) {
+            invoiceRow.classList.add("item-row-empty");
+            invoiceRow.querySelector(".col-name").textContent = "";
+            invoiceRow.querySelector(".col-qty").textContent = "";
+            invoiceRow.querySelector(".col-price").textContent = "";
+            invoiceRow.querySelector(".col-total").textContent = "";
+            return;
+          }
+
+          invoiceRow.classList.remove("item-row-empty");
+          invoiceRow.querySelector(".col-name").textContent = name || "";
+          invoiceRow.querySelector(".col-qty").textContent = qty || "";
+          invoiceRow.querySelector(".col-price").textContent = price
+            ? formatCurrency(price)
+            : "";
+          invoiceRow.querySelector(".col-total").textContent = lineTotal
+            ? formatCurrency(lineTotal)
+            : "";
+
+          subtotal += lineTotal;
+        });
+
+        const previewSubtotal = document.getElementById("previewSubtotal");
+        const previewVat = document.getElementById("previewVat");
+        const previewGrandTotal = document.getElementById("previewGrandTotal");
+
+        const vatAmount = vatToggle.checked ? subtotal * 0.08 : 0;
+        const grandTotal = subtotal + vatAmount;
+
+        previewSubtotal.textContent = subtotal
+          ? formatCurrency(subtotal)
+          : "";
+        previewVat.textContent = vatAmount ? formatCurrency(vatAmount) : "";
+        previewGrandTotal.textContent = grandTotal
+          ? formatCurrency(grandTotal)
+          : "";
+      }
+
+      function resetForm() {
+        document.getElementById("customerName").value = "";
+        document.getElementById("customerAddress").value = "";
+        document.getElementById("invoiceDate").value = "";
+        document.getElementById("vatToggle").checked = false;
+
+        const itemRows = document.querySelectorAll("#items-input .items-grid-row");
+        itemRows.forEach((row) => {
+          row.querySelector(".item-name").value = "";
+          row.querySelector(".item-qty").value = "";
+          row.querySelector(".item-price").value = "";
+        });
+
+        updateInvoice();
+      }
+
+      function setupEventListeners() {
+        const inputs = document.querySelectorAll(
+          "#customerName, #customerAddress, #invoiceDate, #items-input input, #vatToggle"
+        );
+        inputs.forEach((el) => {
+          const eventName =
+            el.type === "checkbox" || el.id === "vatToggle" ? "change" : "input";
+          el.addEventListener(eventName, updateInvoice);
+        });
+
+        const langSelect = document.getElementById("langSelect");
+        if (langSelect) {
+          langSelect.addEventListener("change", (e) => {
+            const value = e.target.value === "en" ? "en" : "vi";
+            applyLanguage(value);
+            updateInvoice();
+          });
+        }
+
+        document
+          .getElementById("resetBtn")
+          .addEventListener("click", () => resetForm());
+
+        document.getElementById("pdfBtn").addEventListener("click", () => {
+          const invoiceElement = document.getElementById("invoice");
+          if (!invoiceElement) return;
+
+          const customerName =
+            document.getElementById("customerName").value.trim() || "khach-hang";
+          const rawDateValue =
+            document.getElementById("invoiceDate").value.trim() || "";
+          const dateValue = formatDateFromDigits(rawDateValue);
+
+          const safeName = customerName
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+
+          const safeDate = (dateValue || "")
+            .replace(/\s+/g, "-")
+            .replace(/[^0-9\-]/g, "");
+
+          const filename =
+            "hoa-don-tiem-giat-1988-" +
+            (safeName || "khach-hang") +
+            (safeDate ? "-" + safeDate : "") +
+            ".pdf";
+
+          const opt = {
+            margin: 10,
+            filename,
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+          };
+
+          window.html2pdf().set(opt).from(invoiceElement).save();
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        setupEventListeners();
+        applyLanguage("vi");
+        updateInvoice();
+      });
+    </script>
+  </body>
+</html>
+
